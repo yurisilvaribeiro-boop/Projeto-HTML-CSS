@@ -1,0 +1,287 @@
+/* ==========================================================================
+   1. VARIÁVEIS DE COR E CONFIGURAÇÕES GERAIS (DESIGN SYSTEM)
+   ========================================================================== */
+:root {
+    --primary: #2e7d32;         /* Verde folha fechado - identidade agro */
+    --primary-light: #4caf50;   /* Verde ativo */
+    --accent: #ff9800;          /* Laranja para alertas/destaques */
+    --background: #f4f6f7;      /* Fundo claro acinzentado */
+    --card-bg: #ffffff;         /* Fundo dos blocos */
+    --text: #333333;            /* Texto principal */
+    --text-light: #666666;      /* Texto secundário/legendas */
+    --transition: all 0.3s ease;
+}
+
+/* Paleta automática para o Modo Escuro */
+[data-theme="dark"] {
+    --background: #121212;
+    --card-bg: #1e1e1e;
+    --text: #e0e0e0;
+    --text-light: #aaaaaa;
+    --primary: #81c784;
+}
+
+/* Reset básico para consistência entre navegadores */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text);
+    transition: var(--transition);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   2. CABEÇALHO (HEADER)
+   ========================================================================== */
+header {
+    background-color: var(--primary);
+    color: white;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.5px;
+}
+
+header p {
+    font-style: italic;
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Botão de acessibilidade / troca de tema */
+.theme-toggle {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid white;
+    color: white;
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.theme-toggle:hover {
+    background: white;
+    color: var(--primary);
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   3. LAYOUT PRINCIPAL E CONTEÚDO (MAIN)
+   ========================================================================== */
+main {
+    max-width: 1200px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+}
+
+/* Caixa de Introdução do Tema */
+.intro-box {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 2.5rem;
+    border-left: 6px solid var(--accent);
+    transition: var(--transition);
+}
+
+.intro-box h2 {
+    color: var(--primary);
+    margin-bottom: 0.8rem;
+}
+
+/* ==========================================================================
+   4. GRID DO DASHBOARD (IoT / SENSORES RURAIS)
+   ========================================================================== */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.card {
+    background-color: var(--card-bg);
+    padding: 2rem 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    text-align: center;
+    border-top: 5px solid var(--primary);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card h3 {
+    color: var(--text-light);
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card .value {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 0.5rem 0;
+}
+
+.card .status {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    display: inline-block;
+    background-color: rgba(76, 175, 80, 0.12);
+    color: #4caf50;
+}
+
+/* ==========================================================================
+   5. FORMULÁRIO E CALCULADORA INTERATIVA
+   ========================================================================== */
+.calc-section {
+    background-color: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+}
+
+.calc-section h2 {
+    margin-bottom: 0.5rem;
+    color: var(--primary);
+}
+
+.form-group {
+    margin: 1.5rem 0;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--text);
+    font-size: 1.1rem;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+button.btn-calc {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 4px 6px rgba(46, 125, 50, 0.2);
+}
+
+button.btn-calc:hover {
+    background-color: var(--primary-light);
+}
+
+button.btn-calc:active {
+    transform: scale(0.99);
+}
+
+/* Caixa onde o JavaScript injeta o resultado */
+.result-box {
+    margin-top: 2rem;
+    padding: 1.2rem;
+    border-radius: 8px;
+    display: none; /* Ativado via JS */
+    text-align: center;
+    font-size: 1.1rem;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   6. RODAPÉ (FOOTER)
+   ========================================================================== */
+footer {
+    background-color: #1a1a1a;
+    color: #aeaeae;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    margin-top: 4rem;
+    font-size: 0.9rem;
+    border-top: 3px solid var(--accent);
+}
+
+footer p strong {
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   7. REGRAS DE RESPONSIVIDADE (MOBILE FIRST / ADAPTAÇÕES)
+   ========================================================================== */
+@media (max-width: 768px) {
+    header {
+        padding: 2rem 1rem 4.5rem 1rem;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .theme-toggle {
+        position: absolute;
+        bottom: 1rem;
+        top: auto;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 160px;
+    }
+
+    .theme-toggle:hover {
+        transform: translateX(-50%) scale(1.05);
+    }
+
+    .calc-section {
+        padding: 1.5rem;
+    }
+}

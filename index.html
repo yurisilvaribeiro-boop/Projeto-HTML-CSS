@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrinho 2026 - Futuro Sustentável</title>
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --primary-light: #4caf50;
+            --accent: #ff9800;
+            --background: #f4f6f7;
+            --card-bg: #ffffff;
+            --text: #333333;
+            --text-light: #666666;
+        }
+
+        [data-theme="dark"] {
+            --background: #121212;
+            --card-bg: #1e1e1e;
+            --text: #e0e0e0;
+            --text-light: #aaaaaa;
+            --primary: #81c784;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            transition: all 0.3s ease;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-style: italic;
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            border-radius: 20px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .theme-toggle:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Seção de Introdução e Contexto */
+        .intro-box {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--accent);
+        }
+
+        /* Grid de Monitoramento (Simulando Automação/IoT no Campo) */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            text-align: center;
+            border-top: 4px solid var(--primary);
+        }
+
+        .card h3 {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .card .value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 0.5rem 0;
+        }
+
+        .card .status {
+            font-size: 0.9rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            display: inline-block;
+            background-color: rgba(76, 175, 80, 0.1);
+            color: #4caf50;
+        }
+
+        /* Calculadora Interativa de Impacto Co2 */
+        .calc-section {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .calc-section h2 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--text-light);
+            border-radius: 6px;
+            background: var(--background);
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        button.btn-calc {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        button.btn-calc:hover {
+            background-color: var(--primary-light);
+        }
+
+        .result-box {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: rgba(255, 152, 0, 0.1);
+            border-radius: 6px;
+            display: none;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: #1e1e1e;
+            color: #ffffff;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.4rem; }
+            .theme-toggle { position: static; display: block; margin: 1rem auto 0 auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Concurso Agrinho 2026</h1>
+        <p>Subcategoria 3 - Nível 4 | Agro forte, futuro sustentável</p>
+        <button class="theme-toggle" onclick="toggleTheme()">Alternar Tema</button>
+    </header>
+
+    <main>
+        <section class="intro-box">
+            <h2>Equilíbrio entre Produção e Meio Ambiente</h2>
+            <p>
+                Esta aplicação web simula o controle inteligente de uma propriedade rural sustentável. O uso eficiente de recursos hídricos, monitoramento de solo e estimativa de pegada de carbono demonstram como a tecnologia impulsiona o agronegócio paranaense de forma ecológica.
+            </p>
+        </section>
+
+        <section class="dashboard-grid">
+            <div class="card">
+                <h3>Umidade do Solo</h3>
+                <div class="value" id="solo-val">65%</div>
+                <div class="status">Irrigação Otimizada</div>
+            </div>
+            <div class="card">
+                <h3>Água Economizada</h3>
+                <div class="value" id="agua-val">1.240L</div>
+                <div class="status">Sistema de Precisão</div>
+            </div>
+            <div class="card">
+                <h3>Energia Solar Gerada</h3>
+                <div class="value" id="energia-val">4.8 kWh</div>
+                <div class="status">100% Limpa</div>
+            </div>
+        </section>
+
+        <section class="calc-section">
+            <h2>Simulador de Impacto Ambiental</h2>
+            <p style="margin-bottom: 1.5rem; color: var(--text-light);">
+                Insira o tamanho da área de plantio para estimar a capacidade de retenção de CO₂ anual com base em práticas de plantio direto.
+            </p>
+            
+            <div class="form-group">
+                <label for="hectares">Área de Cultivo (em Hectares):</label>
+                <input type="number" id="hectares" placeholder="Ex: 50" min="1">
+            </div>
+
+            <button class="btn-calc" onclick="calcularImpacto()">Calcular Retenção de CO₂</button>
+
+            <div class="result-box" id="resultado">
+                </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Desenvolvido para o Concurso Agrinho Paraná.</p>
+        <p>Inovação, Tecnologia e Sustentabilidade no Campo.</p>
+    </footer>
+
+    <script>
+        // Lógica do Modo Escuro (Acessibilidade e Design Moderno)
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        }
+
+        // Lógica Interativa da Calculadora
+        function calcularImpacto() {
+            const hectares = parseFloat(document.getElementById('hectares').value);
+            const resultadoDiv = document.getElementById('resultado');
+
+            if (isNaN(hectares) || hectares <= 0) {
+                resultadoDiv.style.display = 'block';
+                resultadoDiv.style.style = 'background-color: rgba(244, 67, 54, 0.1); color: #f43f5e;';
+                resultadoDiv.innerHTML = "Por favor, insira um número válido de hectares.";
+                return;
+            }
+
+            // Simulação matemática: média de 2.4 toneladas de CO2 retidas por hectare/ano em boas práticas
+            const co2Retido = (hectares * 2.4).toFixed(1);
+
+            resultadoDiv.style.display = 'block';
+            resultadoDiv.style.backgroundColor = 'rgba(76, 175, 80, 0.1)';
+            resultadoDiv.style.color = 'var(--primary)';
+            resultadoDiv.innerHTML = `Sua propriedade retém aproximadamente <strong>${co2Retido} toneladas de CO₂</strong> por ano utilizando técnicas sustentáveis!`;
+        }
+
+        // Simulação de alteração de dados em tempo real (Efeito dinâmico para a banca do concurso)
+        setInterval(() => {
+            const variacaoSolo = (60 + Math.random() * 8).toFixed(0);
+            document.getElementById('solo-val').innerText = variacaoSolo + "%";
+        }, 5000);
+    </script>
+</body>
+</html>
